@@ -13,11 +13,11 @@ const schema = await page.locator('script[type="application/ld+json"]').first().
 const parsed = JSON.parse(schema);
 const schemaCount = parsed.mainEntity?.numberOfItems;
 const schemaItems = parsed.mainEntity?.itemListElement?.length;
-if (initial !== 79) errors.push("Expected 79 visible project cards, found " + initial);
+if (initial !== 78) errors.push("Expected 78 visible project cards, found " + initial);
 if (schemaCount !== initial || schemaItems !== initial) errors.push("JSON-LD count (" + schemaCount + "/" + schemaItems + ") differs from visible cards (" + initial + ").");
 if ((await page.locator("#cnt").innerText()).trim() !== String(initial)) errors.push("Visible project counter does not match cards.");
 await page.locator("#q").fill("матрёшка");
-if (await page.locator(".card:visible").count() !== 2) errors.push("Search should return both Matryoshka OS cards.");
+if (await page.locator(".card:visible").count() !== 1) errors.push("Search should return the single Matryoshka OS card.");
 await page.locator("#q").fill("no-such-project-987");
 if (await page.locator(".card:visible").count() !== 0) errors.push("Search for an absent project should return no cards.");
 if (await page.locator("#empty").evaluate(el => getComputedStyle(el).display === "none")) errors.push("Empty-state message is not shown for zero results.");
